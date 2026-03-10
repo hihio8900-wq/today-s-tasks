@@ -14,8 +14,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Today's Tasks | Liquid Glass",
-  description: 'A beautiful, Apple-inspired task management app with Liquid Glass aesthetic',
+  title: "오늘의 할 일 | Liquid Glass",
+  description: '아름다운 Apple 감성의 Liquid Glass 테마 작업 관리 앱',
   generator: 'v0.app',
   icons: {
     icon: [

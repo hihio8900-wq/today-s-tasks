@@ -13,17 +13,17 @@ const initialTasks: Task[] = [
     id: "1",
     date: "Mar 11, 2026",
     category: "Work",
-    title: "Review Q1 product roadmap with design team",
+    title: "새로운 프로젝트 기획안 작성",
     priority: "high",
     deadline: "2026-03-12",
     completed: false,
-    remarks: "Focus on mobile experience improvements and accessibility features.",
+    remarks: "모바일 화면 최적화 및 접근성 개선에 집중하기.",
   },
   {
     id: "2",
     date: "Mar 11, 2026",
-    category: "Personal",
-    title: "Schedule annual health checkup appointment",
+    category: "개인 🙋",
+    title: "연간 건강 검진 예약하기",
     priority: "medium",
     deadline: "2026-03-15",
     completed: false,
@@ -31,28 +31,28 @@ const initialTasks: Task[] = [
   {
     id: "3",
     date: "Mar 10, 2026",
-    category: "Finance",
-    title: "Submit expense reports for February",
+    category: "재무 💰",
+    title: "2월 지출 결의서 연말 정산 제출",
     priority: "high",
     deadline: "2026-03-13",
     completed: true,
-    remarks: "Include conference travel receipts.",
+    remarks: "영수증 첨부 필수.",
   },
   {
     id: "4",
     date: "Mar 10, 2026",
-    category: "Learning",
-    title: "Complete TypeScript advanced patterns course",
+    category: "학습 📚",
+    title: "웹팩 및 번들러 온라인 강의 수강",
     priority: "low",
     deadline: "2026-03-20",
     completed: false,
-    remarks: "Module 4: Generics and conditional types.",
+    remarks: "모듈 4: 최적화 기법.",
   },
   {
     id: "5",
     date: "Mar 9, 2026",
-    category: "Health",
-    title: "Morning yoga session - 30 minutes",
+    category: "건강 🏃‍♀️",
+    title: "아침 조깅 및 스트레칭 - 30분",
     priority: "medium",
     deadline: "2026-03-11",
     completed: false,
@@ -60,12 +60,12 @@ const initialTasks: Task[] = [
   {
     id: "6",
     date: "Mar 9, 2026",
-    category: "Work",
-    title: "Prepare presentation for stakeholder meeting",
+    category: "업무 💼",
+    title: "팀 주간 회의 발표 자료 준비",
     priority: "high",
     deadline: "2026-03-14",
     completed: false,
-    remarks: "Key metrics: user engagement, conversion rates, and revenue growth.",
+    remarks: "핵심 지표: 사용자 참여율 및 구매 전환율 추가.",
   },
 ]
 
@@ -154,7 +154,7 @@ export function TaskContainer() {
                 transition={{ delay: 0.25 }}
                 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance"
               >
-                {"Today's Tasks"}
+                {"오늘의 할 일 ✨"}
               </motion.h1>
 
               {/* Stats */}
@@ -167,13 +167,13 @@ export function TaskContainer() {
                 <div className="flex items-center gap-2 rounded-full bg-white/40 px-3 py-1.5 backdrop-blur-lg">
                   <ListTodo className="h-4 w-4 text-muted-foreground/70" />
                   <span className="text-sm font-medium text-foreground/80">
-                    {totalCount} tasks
+                    전체 {totalCount}개 📝
                   </span>
                 </div>
                 <div className="flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1.5 backdrop-blur-lg">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                   <span className="text-sm font-medium text-emerald-700">
-                    {completedCount} done
+                    완료 {completedCount}개 🎉
                   </span>
                 </div>
               </motion.div>
@@ -197,7 +197,7 @@ export function TaskContainer() {
                   className="py-12 text-center"
                 >
                   <p className="text-sm text-muted-foreground/70">
-                    {searchQuery ? "No tasks match your search" : "No tasks yet. Add one!"}
+                    {searchQuery ? "검색 결과가 없습니다 🔍" : "아직 할 일이 없습니다. 새로 추가해보세요! 🌱"}
                   </p>
                 </motion.div>
               )}

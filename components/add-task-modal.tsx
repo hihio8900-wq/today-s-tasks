@@ -12,12 +12,12 @@ interface AddTaskModalProps {
   onAdd: (task: Omit<Task, "id" | "completed">) => void
 }
 
-const categories = ["Work", "Personal", "Health", "Finance", "Learning"]
+const categories = ["업무 💼", "개인 🙋", "건강 🏃‍♀️", "재무 💰", "학습 📚"]
 const priorities: Array<"high" | "medium" | "low"> = ["high", "medium", "low"]
 
 export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
   const [title, setTitle] = useState("")
-  const [category, setCategory] = useState("Work")
+  const [category, setCategory] = useState("업무 💼")
   const [priority, setPriority] = useState<"high" | "medium" | "low">("medium")
   const [deadline, setDeadline] = useState("")
   const [remarks, setRemarks] = useState("")
@@ -27,8 +27,8 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
     if (!title.trim() || !deadline) return
 
     const today = new Date()
-    const formattedDate = today.toLocaleDateString('en-US', { 
-      month: 'short', 
+    const formattedDate = today.toLocaleDateString('en-US', {
+      month: 'short',
       day: 'numeric',
       year: 'numeric'
     })
@@ -44,7 +44,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
 
     // Reset form
     setTitle("")
-    setCategory("Work")
+    setCategory("업무 💼")
     setPriority("medium")
     setDeadline("")
     setRemarks("")
@@ -88,7 +88,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                 {/* Header */}
                 <div className="mb-6 flex items-center justify-between">
                   <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                    Add New Task
+                    새 할 일 추가 ✏️
                   </h2>
                   <motion.button
                     onClick={onClose}
@@ -106,13 +106,13 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                   <div>
                     <label className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground/80">
                       <MessageSquare className="h-4 w-4" />
-                      Task Title
+                      할 일 제목
                     </label>
                     <input
                       type="text"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      placeholder="What needs to be done?"
+                      placeholder="어떤 일을 해야 하나요?"
                       className={cn(
                         "w-full rounded-xl px-4 py-3 text-sm font-medium",
                         "bg-white/50 backdrop-blur-lg",
@@ -129,7 +129,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                   <div>
                     <label className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground/80">
                       <Tag className="h-4 w-4" />
-                      Category
+                      카테고리
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {categories.map((cat) => (
@@ -155,7 +155,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                   <div>
                     <label className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground/80">
                       <AlertCircle className="h-4 w-4" />
-                      Priority
+                      중요도
                     </label>
                     <div className="flex gap-2">
                       {priorities.map((p) => (
@@ -175,7 +175,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                               : "border-white/40 bg-white/30 text-muted-foreground hover:bg-white/50"
                           )}
                         >
-                          {p}
+                          {p === "high" ? "높음 🔥" : p === "medium" ? "보통 ⭐" : "낮음 🍃"}
                         </button>
                       ))}
                     </div>
@@ -185,7 +185,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                   <div>
                     <label className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground/80">
                       <Calendar className="h-4 w-4" />
-                      Deadline
+                      마감일
                     </label>
                     <input
                       type="date"
@@ -206,12 +206,12 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                   <div>
                     <label className="mb-2 flex items-center gap-2 text-sm font-medium text-foreground/80">
                       <MessageSquare className="h-4 w-4" />
-                      Remarks (Optional)
+                      참고 사항 (선택)
                     </label>
                     <textarea
                       value={remarks}
                       onChange={(e) => setRemarks(e.target.value)}
-                      placeholder="Add any additional notes..."
+                      placeholder="추가적인 메모를 남겨주세요..."
                       rows={2}
                       className={cn(
                         "w-full resize-none rounded-xl px-4 py-3 text-sm font-medium",
@@ -237,7 +237,7 @@ export function AddTaskModal({ isOpen, onClose, onAdd }: AddTaskModalProps) {
                       "hover:shadow-xl hover:shadow-violet-500/30"
                     )}
                   >
-                    Add Task
+                    추가하기
                   </motion.button>
                 </form>
               </div>
