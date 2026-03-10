@@ -1,78 +1,59 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect, useCallback, useRef } from "react"
 import { motion } from "framer-motion"
-import { CalendarDays, CheckCircle2, ListTodo } from "lucide-react"
+import { CalendarDays, CheckCircle2, ListTodo, Loader2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { TaskItem, type Task } from "./task-item"
 import { FloatingNav } from "./floating-nav"
 import { AddTaskModal } from "./add-task-modal"
+import { fetchTasks, saveTasks } from "@/lib/api"
 
-const initialTasks: Task[] = [
-  {
-    id: "1",
-    date: "Mar 11, 2026",
-    category: "Work",
-    title: "새로운 프로젝트 기획안 작성",
-    priority: "high",
-    deadline: "2026-03-12",
-    completed: false,
-    remarks: "모바일 화면 최적화 및 접근성 개선에 집중하기.",
-  },
-  {
-    id: "2",
-    date: "Mar 11, 2026",
-    category: "개인 🙋",
-    title: "연간 건강 검진 예약하기",
-    priority: "medium",
-    deadline: "2026-03-15",
-    completed: false,
-  },
-  {
-    id: "3",
-    date: "Mar 10, 2026",
-    category: "재무 💰",
-    title: "2월 지출 결의서 연말 정산 제출",
-    priority: "high",
-    deadline: "2026-03-13",
-    completed: true,
-    remarks: "영수증 첨부 필수.",
-  },
-  {
-    id: "4",
-    date: "Mar 10, 2026",
-    category: "학습 📚",
-    title: "웹팩 및 번들러 온라인 강의 수강",
-    priority: "low",
-    deadline: "2026-03-20",
-    completed: false,
-    remarks: "모듈 4: 최적화 기법.",
-  },
-  {
-    id: "5",
-    date: "Mar 9, 2026",
-    category: "건강 🏃‍♀️",
-    title: "아침 조깅 및 스트레칭 - 30분",
-    priority: "medium",
-    deadline: "2026-03-11",
-    completed: false,
-  },
-  {
-    id: "6",
-    date: "Mar 9, 2026",
-    category: "업무 💼",
-    title: "팀 주간 회의 발표 자료 준비",
-    priority: "high",
-    deadline: "2026-03-14",
-    completed: false,
-    remarks: "핵심 지표: 사용자 참여율 및 구매 전환율 추가.",
-  },
-]
+// We no longer need the mock initialTasks
 
 export function TaskContainer() {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks)
+  const [tasks, setTasks] = useState<Task[]>([])
   const [searchQuery, setSearchQuery] = useState("")
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+  const [isSaving, setIsSaving] = useState(false)
+
+  // Use a ref to track if we're on the first render to avoid saving empty arrays immediately
+  const isFirstRender = useRef(true)
+
+  // Load data on mount
+  useEffect(() => {
+    async function loadData() {
+      setIsLoading(true)
+      const data = await fetchTasks("today")
+      setTasks(data || [])
+      setIsLoading(false)
+    }
+    loadData()
+  }, [])
+
+  // Sync data whenever tasks change, but skip the first render
+  useEffect(() => {
+    if (isFirstRender.current) {
+      if (!isLoading) {
+        isFirstRender.current = false;
+      }
+      return;
+    }
+
+    const syncToDB = async () => {
+      setIsSaving(true)
+      await saveTasks("today", tasks)
+      setIsSaving(false)
+    }
+
+    // Debounce the save slightly to avoid flooding GAS on rapid clicks
+    const timeoutId = setTimeout(() => {
+      syncToDB()
+    }, 500)
+
+    return () => clearTimeout(timeoutId)
+  }, [tasks, isLoading])
 
   const filteredTasks = useMemo(() => {
     if (!searchQuery.trim()) return tasks
@@ -152,9 +133,10 @@ export function TaskContainer() {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25 }}
-                className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance"
+                className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance flex items-center gap-3"
               >
                 {"오늘의 할 일 ✨"}
+                {isSaving && <Loader2 className="h-5 w-5 animate-spin text-muted-foreground/50" />}
               </motion.h1>
 
               {/* Stats */}
@@ -181,7 +163,15 @@ export function TaskContainer() {
 
             {/* Task List */}
             <div className="space-y-3">
-              {filteredTasks.length > 0 ? (
+              {isLoading ? (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="flex justify-center py-12"
+                >
+                  <Loader2 className="h-8 w-8 animate-spin text-muted-foreground/30" />
+                </motion.div>
+              ) : filteredTasks.length > 0 ? (
                 filteredTasks.map((task, index) => (
                   <TaskItem
                     key={task.id}
