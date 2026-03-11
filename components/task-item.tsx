@@ -53,7 +53,8 @@ export function TaskItem({ task, onToggle, index }: TaskItemProps) {
   const [isExpanded, setIsExpanded] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
 
-  const PriorityIcon = priorityConfig[task.priority].icon
+  const priorityKey = (task.priority && priorityConfig[task.priority as keyof typeof priorityConfig]) ? task.priority : "low"
+  const PriorityIcon = priorityConfig[priorityKey as keyof typeof priorityConfig].icon
   const categoryColor = categoryColors[task.category] || categoryColors.default
 
   return (
@@ -160,11 +161,11 @@ export function TaskItem({ task, onToggle, index }: TaskItemProps) {
               {/* Priority */}
               <div className={cn(
                 "flex items-center gap-1 rounded-md px-2 py-0.5",
-                priorityConfig[task.priority].bgColor
+                priorityConfig[priorityKey as keyof typeof priorityConfig].bgColor
               )}>
-                <PriorityIcon className={cn("h-3.5 w-3.5", priorityConfig[task.priority].color)} />
-                <span className={cn("text-xs font-medium capitalize", priorityConfig[task.priority].color)}>
-                  {task.priority === 'high' ? '높음 🔥' : task.priority === 'medium' ? '보통 ⭐' : '낮음 🍃'}
+                <PriorityIcon className={cn("h-3.5 w-3.5", priorityConfig[priorityKey as keyof typeof priorityConfig].color)} />
+                <span className={cn("text-xs font-medium capitalize", priorityConfig[priorityKey as keyof typeof priorityConfig].color)}>
+                  {priorityKey === 'high' ? '높음 🔥' : priorityKey === 'medium' ? '보통 ⭐' : '낮음 🍃'}
                 </span>
               </div>
 
