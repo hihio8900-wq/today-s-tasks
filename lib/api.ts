@@ -1,6 +1,6 @@
 import { Task } from "@/components/task-item";
 
-const GAS_URL = "https://script.google.com/macros/s/AKfycbyFwju6PI2ZVG4Kl0qA4E_4fEy992efhUJTbN3Qp4-DtXbT6EU090UBG1uYztTJovkq/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwLHu8ObAr2JhSYNnE6r4mgAPmS0lx61rjhEVhkjD_XwoUmIiK2baIdl51WNnIK-vb_Hg/exec";
 
 export async function fetchTasks(tab: string = "today"): Promise<Task[]> {
     try {

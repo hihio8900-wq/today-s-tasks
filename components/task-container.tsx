@@ -18,9 +18,6 @@ export function TaskContainer() {
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
 
-  // Use a ref to track if we're on the first render to avoid saving empty arrays immediately
-  const isFirstRender = useRef(true)
-
   // Load data on mount
   useEffect(() => {
     async function loadData() {
@@ -31,29 +28,6 @@ export function TaskContainer() {
     }
     loadData()
   }, [])
-
-  // Sync data whenever tasks change, but skip the first render
-  useEffect(() => {
-    if (isFirstRender.current) {
-      if (!isLoading) {
-        isFirstRender.current = false;
-      }
-      return;
-    }
-
-    const syncToDB = async () => {
-      setIsSaving(true)
-      await saveTasks("today", tasks)
-      setIsSaving(false)
-    }
-
-    // Debounce the save slightly to avoid flooding GAS on rapid clicks
-    const timeoutId = setTimeout(() => {
-      syncToDB()
-    }, 500)
-
-    return () => clearTimeout(timeoutId)
-  }, [tasks, isLoading])
 
   const filteredTasks = useMemo(() => {
     if (!searchQuery.trim()) return tasks
@@ -69,21 +43,35 @@ export function TaskContainer() {
   const completedCount = tasks.filter((t) => t.completed).length
   const totalCount = tasks.length
 
-  const handleToggle = (id: string) => {
+  const handleToggle = async (id: string) => {
     setTasks((prev) =>
       prev.map((task) =>
         task.id === id ? { ...task, completed: !task.completed } : task
       )
     )
+    
+    const newTasks = tasks.map((task) =>
+      task.id === id ? { ...task, completed: !task.completed } : task
+    )
+    
+    setIsSaving(true)
+    await saveTasks("today", newTasks)
+    setIsSaving(false)
   }
 
-  const handleAddTask = (newTask: Omit<Task, "id" | "completed">) => {
+  const handleAddTask = async (newTask: Omit<Task, "id" | "completed">) => {
     const task: Task = {
       ...newTask,
       id: Date.now().toString(),
       completed: false,
     }
     setTasks((prev) => [task, ...prev])
+    
+    const newTasks = [task, ...tasks]
+    
+    setIsSaving(true)
+    await saveTasks("today", newTasks)
+    setIsSaving(false)
   }
 
   return (
